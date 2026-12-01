@@ -71,7 +71,7 @@ flowchart LR
 
 - `{ allowed, step, rule, reason, ref }`, e.g. `role editor holds
   document.write and its Scope team-a contains the Owner Unit team-a`
-- 88 tests: one per rule and an example world with an order control
+- 91 tests: one per rule and an example world with an order control
   board, catalogs shared between Units, templates across Tenants, support
   and clearing, and creator and group rules; coverage 100 %
 - `test/can-performance.spec.ts`: about 2 µs per call over 100,000 calls

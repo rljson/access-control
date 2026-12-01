@@ -10,6 +10,7 @@
   `creator` and `sameGroup`
 - `AccessData` indexes roles, role assignments and releases once; the last row
   of every ID counts, withdrawn rows are dropped
+- A release with an unknown access opens nothing (`releaseOpens()`)
 - `leaseLock`, a placeholder lock check based on a lease
 - Interfaces `OrgResolver`, `EditHistory`, `WorkflowGuard` and `Guard` for the
   organization, the edit history, boards and locks

@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseAction, releaseVerbs } from '../src/index.ts';
+import { parseAction, releaseOpens, releaseVerbs } from '../src/index.ts';
 
 describe('parseAction()', () => {
   it('splits an action at its last dot', () => {
@@ -35,5 +35,18 @@ describe('releaseVerbs', () => {
       read: ['read'],
       write: ['read', 'write', 'move'],
     });
+  });
+});
+
+describe('releaseOpens()', () => {
+  it('says whether a release opens a verb', () => {
+    expect(releaseOpens('read', 'read')).toBe(true);
+    expect(releaseOpens('read', 'write')).toBe(false);
+    expect(releaseOpens('write', 'move')).toBe(true);
+  });
+
+  it('opens nothing for an unknown access', () => {
+    expect(releaseOpens('admin', 'read')).toBe(false);
+    expect(releaseOpens('constructor', 'read')).toBe(false);
   });
 });

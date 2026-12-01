@@ -221,6 +221,20 @@ describe('can()', () => {
       }
     });
 
+    it('open nothing if their access is unknown', () => {
+      const data = cleoData([share({ access: 'admin' as ShareRow['access'] })]);
+      const withRelease: OrgResolver = {
+        ...org,
+        unitRelease: () => ({
+          access: 'constructor' as ShareRow['access'],
+          mode: 'link',
+        }),
+      };
+      expect(
+        can(cleo, 'document.read', doc, ctx({ data, org: withRelease })),
+      ).toMatchObject({ allowed: false, rule: 'noGrant' });
+    });
+
     it('never open share, unlock or delete', () => {
       const data = AccessData.example({
         roles: [

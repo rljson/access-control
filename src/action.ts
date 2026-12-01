@@ -47,6 +47,17 @@ export const releaseVerbs: Readonly<
 
 // .............................................................................
 /**
+ * Whether a release with this access opens the verb. An unknown access opens
+ * nothing.
+ * @param access - The access of the release, e.g. `read`.
+ * @param verb - The verb, e.g. `write`.
+ */
+export const releaseOpens = (access: string, verb: string): boolean =>
+  Object.hasOwn(releaseVerbs, access) &&
+  releaseVerbs[access as keyof typeof releaseVerbs].includes(verb);
+
+// .............................................................................
+/**
  * Splits an action at its last dot into object type and verb.
  * @param action - The action, e.g. `commission.read`.
  * @returns The parsed action, or `undefined` if a part is missing.

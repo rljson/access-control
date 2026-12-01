@@ -13,7 +13,7 @@ import type {
   DecisionStep,
   Subject,
 } from './access-request.ts';
-import { parseAction, readVerb, releaseVerbs, unlockVerb } from './action.ts';
+import { parseAction, readVerb, releaseOpens, unlockVerb } from './action.ts';
 import { leaseLock } from './lease-lock.ts';
 
 // .............................................................................
@@ -77,14 +77,19 @@ export const can = (
 
   const { org, data } = ctx;
   const request: AccessRequest = { subject, action: parsed, object, ctx };
-  const principals = principalsOf(subject, ctx);
+  const groups = org.groupsOf(subject.userId);
+  const principals: Principal[] = [
+    { type: 'user', id: subject.userId },
+    ...groups.map((id): Principal => ({ type: 'group', id })),
+    { type: 'unit', id: subject.unitId },
+  ];
 
   // Finds a link release for the verb, per object or per Unit
   const findRelease = (verb: string): string | undefined => {
     for (const share of data.shares(object.type, object.id)) {
       if (
         share.mode === 'link' &&
-        releaseVerbs[share.access].includes(verb) &&
+        releaseOpens(share.access, verb) &&
         principals.some(
           (p) => p.type === share.principalType && p.id === share.principalId,
         )
@@ -100,7 +105,7 @@ export const can = (
     );
     if (
       unitRelease?.mode === 'link' &&
-      releaseVerbs[unitRelease.access].includes(verb)
+      releaseOpens(unitRelease.access, verb)
     ) {
       return `Unit ${object.ownerUnit} releases ${object.type} to Unit ${subject.unitId} for ${unitRelease.access}`;
     }
@@ -233,7 +238,7 @@ export const can = (
 
   // 5d. Same group
   if (scope !== undefined && conditions.has('sameGroup')) {
-    const ownGroups = new Set(org.groupsOf(subject.userId));
+    const ownGroups = new Set(groups);
     const participant = ctx.history
       ?.participantsOf(object)
       .find((user) => org.groupsOf(user).some((g) => ownGroups.has(g)));
@@ -261,12 +266,3 @@ export const can = (
   );
 };
 
-// .............................................................................
-/** The Principals of a subject: the user, their groups and their Unit. */
-const principalsOf = (subject: Subject, ctx: AccessContext): Principal[] => [
-  { type: 'user', id: subject.userId },
-  ...ctx.org.groupsOf(subject.userId).map(
-    (id): Principal => ({ type: 'group', id }),
-  ),
-  { type: 'unit', id: subject.unitId },
-];
