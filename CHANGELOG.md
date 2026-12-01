@@ -1,3 +1,16 @@
 # Changelog
 
 ## Unreleased
+
+- `can(subject, action, object, ctx)` decides whether a subject may perform an
+  action `<objectType>.<verb>` on an object and returns the step, the rule and a
+  reason with every result
+- Fixed check order, first refusal wins: Tenant boundary, State rules, lock,
+  State, then allow by role and Scope, link release, or the conditions
+  `creator` and `sameGroup`
+- `AccessData` indexes roles, role assignments and releases once; the last row
+  of every ID counts, withdrawn rows are dropped
+- `leaseLock`, a placeholder lock check based on a lease
+- Interfaces `OrgResolver`, `EditHistory`, `WorkflowGuard` and `Guard` for the
+  organization, the edit history, boards and locks
+- A performance test measures the time per call
