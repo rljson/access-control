@@ -1,0 +1,30 @@
+// @license
+// Copyright (c) rljson
+//
+// Use of this source code is governed by terms that can be
+// found in the LICENSE file in the root of this package.
+
+{
+  // The package name, as declared in pubspec.yaml / package.json.
+  "name": "@rljson/access-control",
+
+  // 1-2 sentence summary about this repo.
+  "summary": "Pure function can(subject, action, object, ctx) → allowed, step, rule, reason; rights as data (roles, role assignments, releases), no runtime dependencies.",
+
+  // 1-3 bullet points: the problem space.
+  "domain": [
+    "access control: subject (user, Unit, role of the session), action <objectType>.<verb>, object (Owner Unit, State, lease)",
+    "fixed check order, first refusal wins: Tenant boundary, State rules, lock (lease placeholder), State, allow by role + Scope, link release, condition creator / sameGroup",
+    "interfaces OrgResolver, EditHistory, WorkflowGuard, Guard for organization, edit history, boards and locks"
+  ],
+
+  // The repos this one depends on and the repos depending on it.
+  // Keep the reason or the API behind each entry, not just the name.
+  "interfaces": {
+    // "<repo-a>": "why / API"
+    "uses": {},
+
+    // "<repo-b>": "why / API"
+    "usedBy": {}
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@rljson/access-control",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Decides with can() whether a subject may perform an action on an object, and why",
   "homepage": "https://github.com/rljson/access-control",
   "bugs": "https://github.com/rljson/access-control/issues",
