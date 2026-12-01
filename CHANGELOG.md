@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The type check resolves modules like the bundler, so the generated version
+  test passes the lint
+
+## 0.1.0
+
 - `can(subject, action, object, ctx)` decides whether a subject may perform an
   action `<objectType>.<verb>` on an object and returns the step, the rule and a
   reason with every result
