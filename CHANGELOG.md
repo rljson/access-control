@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `rightsBeyond(granted, held)` returns the rights of a role that another
+  role does not cover; a right without a condition covers the conditions
+  `creator` and `sameGroup`
+
+## 0.1.1
+
 - The type check resolves modules like the bundler, so the generated version
   test passes the lint
 

@@ -9,3 +9,4 @@ export * from './access-request.ts';
 export * from './action.ts';
 export * from './can.ts';
 export * from './lease-lock.ts';
+export * from './rights-beyond.ts';

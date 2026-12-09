@@ -15,7 +15,8 @@
   "domain": [
     "access control: subject (user, Unit, role of the session), action <objectType>.<verb>, object (Owner Unit, State, lease)",
     "fixed check order, first refusal wins: Tenant boundary, State rules, lock (lease placeholder), State, allow by role + Scope, link release, condition creator / sameGroup",
-    "interfaces OrgResolver, EditHistory, WorkflowGuard, Guard for organization, edit history, boards and locks"
+    "interfaces OrgResolver, EditHistory, WorkflowGuard, Guard for organization, edit history, boards and locks",
+    "rightsBeyond(granted, held): rights of a role not covered by another role (no escalation)"
   ],
 
   // The repos this one depends on and the repos depending on it.
@@ -25,6 +26,10 @@
     "uses": {},
 
     // "<repo-b>": "why / API"
-    "usedBy": {}
+    "usedBy": {
+      "@rljson/org": "OrgResolver, ShareAccess, ShareMode",
+      "@rljson/access-db": "can(), AccessData, rightsBeyond()",
+      "@cos-carat-one-serverless/cos-carat-access": "can(), RoleRow, AccessData"
+    }
   }
 }
