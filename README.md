@@ -147,6 +147,11 @@ objects it reaches. A read release opens `read`, a write release opens `read`,
 `write` and `move`; no release opens `share`, `unlock`, `delete` or `admin`.
 `unlock` needs a role without a condition whose Scope contains the Owner Unit.
 
+`rightsBeyond(granted, held)` lists the rights of the role `granted` that the
+role `held` does not cover, e.g. to refuse a Role Assignment that grants more
+than the role of the one who grants it. A right without a condition covers the
+same right with `creator` or `sameGroup`; these two never cover each other.
+
 `AccessData` indexes the rows once: pass them oldest first, the last row of
 every ID counts, and withdrawn rows (`revoked: true`) are dropped.
 
