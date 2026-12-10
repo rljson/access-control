@@ -2,4 +2,4 @@
 // Kept in sync by test/access_control_version.spec.ts.
 
 /** The version of the `@rljson/access-control` package. */
-export const accessControlVersion = '0.1.1';
+export const accessControlVersion = '0.2.0';
